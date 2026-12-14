@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeQuest | Coding Practice</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0f0b1e;
+      color: #ffffff;
+    }
+
+    header {
+      padding: 24px 8%;
+      background: #1b1230;
+      border-bottom: 1px solid #35244f;
+    }
+
+    header h1 {
+      margin: 0;
+      color: #b794ff;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 60px auto;
+      padding: 0 24px;
+    }
+
+    .intro {
+      margin-bottom: 32px;
+    }
+
+    .intro h2 {
+      font-size: 36px;
+      margin-bottom: 12px;
+    }
+
+    .intro p {
+      color: #c4b9d8;
+      line-height: 1.6;
+    }
+
+    .problem {
+      background: #1b1230;
+      border: 1px solid #35244f;
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 16px;
+    }
+
+    .problem h3 {
+      margin-top: 0;
+    }
+
+    .difficulty {
+      color: #86efac;
+      font-size: 14px;
+    }
+    
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 8%;
+  background: #1b1230;
+  border-bottom: 1px solid #35244f;
+  flex-wrap: wrap;
+}
+
+.logo {
+  color: #b794ff;
+  font-size: 30px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.navbar nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.navbar nav a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 15px;
+}
+
+.navbar nav a:hover {
+  color: #b794ff;
+}
+
+.navbar nav .nav-button {
+  padding: 10px 16px;
+  border: 1px solid #8b5cf6;
+  border-radius: 8px;
+}
+
+.navbar nav .register-button {
+  background: #8b5cf6;
+  border-color: #8b5cf6;
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    padding: 18px 5%;
+  }
+
+  .logo {
+    font-size: 25px;
+  }
+
+  .navbar nav {
+    gap: 14px;
+  }
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.filter-button {
+  padding: 10px 18px;
+  border: 1px solid #51416c;
+  border-radius: 8px;
+  background: #1b1230;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.filter-button:hover,
+.filter-button.active {
+  background: #8b5cf6;
+  border-color: #8b5cf6;
+}
+
+#problems-container {
+  display: grid;
+  gap: 16px;
+}
+
+.problem {
+  padding: 22px;
+  border: 1px solid #35244f;
+  border-radius: 12px;
+  background: #1b1230;
+}
+
+.problem h3 {
+  margin-top: 0;
+}
+
+.clickable-problem {
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.clickable-problem:hover,
+.clickable-problem:focus-visible {
+  border-color: #a78bfa;
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.view-link {
+  color: #b794ff;
+  font-weight: bold;
+}
+
+.search-filter-row {
+  margin: 20px 0;
+}
+
+#problem-search {
+  width: 100%;
+  padding: 13px 15px;
+  margin-bottom: 14px;
+  border: 1px solid #51416c;
+  border-radius: 8px;
+  background: #1b1230;
+  color: #ffffff;
+  font-size: 16px;
+}
+
+#problem-search::placeholder {
+  color: #b9a9d1;
+}
+
+#problem-search:focus {
+  outline: 2px solid #8b5cf6;
+  outline-offset: 2px;
+}
+
+  </style>
+</head>
+<body>
+  <header>
+
+
+<header class="navbar">
+  <a href="index.html" class="logo">⚡ CodeQuest</a>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="#problem-list">Problems</a>
+
+    <span id="user-greeting" hidden></span>
+
+    <a href="login.html" id="login-link" class="nav-button">Login</a>
+    <a href="register.html" id="register-link" class="nav-button register-button">Register</a>
+    <button type="button" id="logout-button" class="nav-button" hidden>
+      Logout
+    </button>
+  </nav>
+</header>
+
+
+  </header>
+
+  <main>
+    <section class="intro">
+      <h2>Level up your coding skills.</h2>
+      <p>
+        Explore coding challenges, practise problem-solving,
+        and prepare for your next coding interview.
+      </p>
+    </section>
+
+    
+<section id="problem-list">
+  <h2>Coding Problems</h2>
+
+  
+<div class="search-filter-row">
+  <input
+    type="search"
+    id="problem-search"
+    placeholder="Search by problem title or topic..."
+    aria-label="Search coding problems"
+  />
+
+  <div class="filters">
+    <button class="filter-button active" data-difficulty="All">All</button>
+    <button class="filter-button" data-difficulty="Easy">Easy</button>
+    <button class="filter-button" data-difficulty="Medium">Medium</button>
+    <button class="filter-button" data-difficulty="Hard">Hard</button>
+  </div>
+</div>
+
+
+  <div id="problems-container">
+    <p>Loading problems...</p>
+  </div>
+</section>
+
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

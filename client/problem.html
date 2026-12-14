@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Problem Details | CodeQuest</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0f0b1e;
+      color: #ffffff;
+    }
+
+    header {
+      padding: 22px 8%;
+      background: #1b1230;
+      border-bottom: 1px solid #35244f;
+    }
+
+    .logo {
+      color: #b794ff;
+      font-size: 28px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 45px auto;
+      padding: 0 24px;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 25px;
+      color: #b794ff;
+      text-decoration: none;
+    }
+
+    .problem-card {
+      padding: 30px;
+      background: #1b1230;
+      border: 1px solid #35244f;
+      border-radius: 14px;
+    }
+
+    .problem-card h1 {
+      margin-top: 0;
+      font-size: 32px;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .tag {
+      padding: 8px 12px;
+      border-radius: 7px;
+      background: #302044;
+      color: #d8c7ff;
+    }
+
+    .description {
+      color: #e3dced;
+      font-size: 17px;
+      line-height: 1.8;
+      white-space: pre-wrap;
+    }
+
+    #message {
+      color: #c4b9d8;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <a class="logo" href="index.html">⚡ CodeQuest</a>
+  </header>
+
+  <main>
+    <a class="back-link" href="index.html">← Back to problems</a>
+
+    <p id="message">Loading problem details...</p>
+
+    <article id="problem-details" class="problem-card" hidden>
+      <h1 id="problem-title"></h1>
+
+      <div class="meta">
+        <span id="problem-difficulty" class="tag"></span>
+        <span id="problem-topic" class="tag"></span>
+      </div>
+
+      <h2>Problem Description</h2>
+      <p id="problem-description" class="description"></p>
+    </article>
+  </main>
+
+  <script src="problem.js"></script>
+</body>
+</html>

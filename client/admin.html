@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin | CodeQuest</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      color: #ffffff;
+      background: #0f0b1e;
+    }
+
+    header {
+      max-width: 760px;
+      margin: 0 auto 30px;
+    }
+
+    .logo {
+      color: #b794ff;
+      font-size: 28px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .form-card {
+      padding: 28px;
+      background: #1b1230;
+      border: 1px solid #35244f;
+      border-radius: 14px;
+    }
+
+    .subtitle {
+      color: #c4b9d8;
+      line-height: 1.6;
+    }
+
+    label {
+      display: block;
+      margin: 20px 0 8px;
+      font-weight: bold;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #51416c;
+      border-radius: 8px;
+      background: #0f0b1e;
+      color: #ffffff;
+      font: inherit;
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    button {
+      margin-top: 24px;
+      padding: 13px 20px;
+      border: 0;
+      border-radius: 8px;
+      background: #8b5cf6;
+      color: white;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #7c3aed;
+    }
+
+    #message {
+      line-height: 1.6;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 20px;
+      color: #b794ff;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <a class="logo" href="index.html">⚡ CodeQuest</a>
+  </header>
+
+  <main>
+    <section class="form-card">
+      <h1>Add a Coding Problem</h1>
+      <p class="subtitle">
+        Create a new problem for the CodeQuest practice library.
+      </p>
+
+      <form id="problem-form">
+        <label for="title">Problem Title</label>
+        <input
+          id="title"
+          name="title"
+          type="text"
+          minlength="3"
+          maxlength="100"
+          required
+        />
+
+        <label for="description">Description</label>
+        <textarea
+          id="description"
+          name="description"
+          minlength="10"
+          maxlength="5000"
+          required
+        ></textarea>
+
+        <label for="difficulty">Difficulty</label>
+        <select id="difficulty" name="difficulty" required>
+          <option value="Easy">Easy</option>
+          <option value="Medium">Medium</option>
+          <option value="Hard">Hard</option>
+        </select>
+
+        <label for="topic">Topic</label>
+        <input
+          id="topic"
+          name="topic"
+          type="text"
+          minlength="2"
+          maxlength="50"
+          required
+        />
+
+        <button type="submit">Create Problem</button>
+        <p id="message" role="status" aria-live="polite"></p>
+      </form>
+
+      <a class="back-link" href="index.html">← Back to problems</a>
+    </section>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>

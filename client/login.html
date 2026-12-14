@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | CodeQuest</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: Arial, sans-serif;
+      color: white;
+      background: #0f0b1e;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      padding: 32px;
+      background: #1b1230;
+      border: 1px solid #35244f;
+      border-radius: 16px;
+    }
+
+    .logo {
+      margin-top: 0;
+      color: #b794ff;
+      text-align: center;
+    }
+
+    .subtitle {
+      color: #c4b9d8;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    label {
+      display: block;
+      margin: 20px 0 8px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #51416c;
+      border-radius: 8px;
+      background: #0f0b1e;
+      color: white;
+      font-size: 15px;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 24px;
+      padding: 13px;
+      border: 0;
+      border-radius: 8px;
+      background: #8b5cf6;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #7c3aed;
+    }
+
+    #message {
+      margin-top: 16px;
+      line-height: 1.5;
+    }
+
+    .back-link {
+      display: block;
+      margin-top: 20px;
+      color: #c4b9d8;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .signup-link {
+      color: #b794ff;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="login-card">
+    <h1 class="logo">⚡ CodeQuest</h1>
+    <p class="subtitle">Welcome back! Continue your coding journey.</p>
+
+    <form id="login-form">
+      <label for="email">Email address</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        autocomplete="email"
+        required
+      />
+
+      <label for="password">Password</label>
+      <input
+        id="password"
+        name="password"
+        type="password"
+        autocomplete="current-password"
+        required
+      />
+
+      <button type="submit">Log In</button>
+      <p id="message" role="status" aria-live="polite"></p>
+    </form>
+
+    <p class="subtitle">
+      Don't have an account?
+      <a class="signup-link" href="register.html">Register</a>
+    </p>
+
+    <a class="back-link" href="index.html">← Back to CodeQuest</a>
+  </main>
+
+  <script src="login.js"></script>
+</body>
+</html>
