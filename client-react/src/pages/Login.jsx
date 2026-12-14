@@ -2,6 +2,8 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 
+const API_URL = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '')
+
 function Login() {
   const navigate = useNavigate()
 
@@ -16,11 +18,15 @@ function Login() {
     setLoading(true)
 
     try {
-      const API_URL = import.meta.env.VITE_API_URL || '';
+      if (!API_URL) {
+        throw new Error('API URL is not configured')
+      }
 
-const response = await fetch(`${API_URL}/api/v1/auth/login`, {
+      const response = await fetch(`${API_URL}/api/v1/auth/login`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json'
+        },
         body: JSON.stringify({ email, password })
       })
 
@@ -35,7 +41,7 @@ const response = await fetch(`${API_URL}/api/v1/auth/login`, {
 
       navigate('/')
     } catch (error) {
-      setMessage(error.message)
+      setMessage(error.message || 'Something went wrong. Please try again.')
     } finally {
       setLoading(false)
     }
@@ -75,7 +81,9 @@ const response = await fetch(`${API_URL}/api/v1/auth/login`, {
           Don't have an account? <Link to="/register">Register</Link>
         </p>
 
-        <Link to="/" className="back-link">← Back to Problems</Link>
+        <Link to="/" className="back-link">
+          ← Back to Problems
+        </Link>
       </form>
     </div>
   )

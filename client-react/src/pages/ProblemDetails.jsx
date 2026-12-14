@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 
-const API_URL = import.meta.env.VITE_API_URL || ''
+const API_URL = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '')
 
 function ProblemDetails() {
   const { id } = useParams()
@@ -78,7 +78,7 @@ int main() {
     }
 
     if (result.status !== 'Accepted') {
-      throw new Error(result.error || result.status)
+      throw new Error(result.error || result.status || 'Execution failed')
     }
 
     return result.output ?? ''
@@ -90,7 +90,6 @@ int main() {
       setOutput('Running your code...')
 
       const result = await executeCode(customInput)
-
       setOutput(result || 'Program executed successfully. No output.')
     } catch (err) {
       setOutput(`Error: ${err.message}`)
@@ -115,17 +114,17 @@ int main() {
   }
 
   async function runAllTests() {
+    if (!code.trim()) {
+      setOutput('Please enter your code first.')
+      return
+    }
+
+    if (testCases.some(test => !test.expected.trim())) {
+      setOutput('Please enter expected output for every test case.')
+      return
+    }
+
     try {
-      if (!code.trim()) {
-        setOutput('Please enter your code first.')
-        return
-      }
-
-      if (testCases.some(test => !test.expected.trim())) {
-        setOutput('Please enter expected output for every test case.')
-        return
-      }
-
       setRunning(true)
       setTestCases(old =>
         old.map(test => ({ ...test, actual: '', status: 'Running' }))
@@ -167,6 +166,7 @@ int main() {
   if (error) return <p className="error">{error}</p>
   if (!problem) return <p>Problem not found.</p>
 
+  const difficulty = problem.difficulty || 'Easy'
   const passedCount = testCases.filter(t => t.status === 'Passed').length
 
   return (
@@ -178,8 +178,8 @@ int main() {
 
       <div className="workspace-grid">
         <section className="question-panel">
-          <span className={`difficulty ${problem.difficulty.toLowerCase()}`}>
-            {problem.difficulty}
+          <span className={`difficulty ${difficulty.toLowerCase()}`}>
+            {difficulty}
           </span>
 
           <h1>{problem.title}</h1>
@@ -216,7 +216,6 @@ int main() {
           />
 
           <h3>Custom Input</h3>
-
           <textarea
             className="custom-input"
             value={customInput}
