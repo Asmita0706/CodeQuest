@@ -1,3 +1,4 @@
+
 import Login from './pages/Login'
 import Register from './pages/Register'
 import { Link } from 'react-router-dom'
@@ -6,10 +7,12 @@ import { BrowserRouter, Routes, Route, useNavigate } from 'react-router-dom'
 import ProblemDetails from './pages/ProblemDetails'
 import './App.css'
 
+const API_URL = import.meta.env.VITE_API_URL || ''
+
 function Home() {
   const [user, setUser] = useState(
-  JSON.parse(localStorage.getItem('user') || 'null')
-)
+    JSON.parse(localStorage.getItem('user') || 'null')
+  )
   const [problems, setProblems] = useState([])
   const [search, setSearch] = useState('')
   const [filter, setFilter] = useState('All')
@@ -20,7 +23,7 @@ function Home() {
   useEffect(() => {
     async function fetchProblems() {
       try {
-        const response = await fetch('/api/v1/problems')
+        const response = await fetch(`${API_URL}/api/v1/problems`)
         if (!response.ok) throw new Error('Could not load problems')
 
         const result = await response.json()
@@ -49,41 +52,44 @@ function Home() {
     <div className="app">
       <nav className="navbar">
         <h2>Code<span>Quest</span></h2>
+
         <div className="nav-links">
-  <Link to="/">Problems</Link>
+          <Link to="/">Problems</Link>
 
-  {user ? (
-    <>
-      <span className="welcome-user">
-        Welcome, {user.username}!
-      </span>
+          {user ? (
+            <>
+              <span className="welcome-user">
+                Welcome, {user.username}!
+              </span>
 
-      <button
-        className="logout-button"
-        onClick={() => {
-          localStorage.removeItem('token')
-          localStorage.removeItem('user')
-          setUser(null)
-          navigate('/')
-        }}
-      >
-        Logout
-      </button>
-    </>
-  ) : (
-    <>
-      <Link to="/login">Login</Link>
-      <Link to="/register">Register</Link>
-    </>
-  )}
-</div>
+              <button
+                className="logout-button"
+                onClick={() => {
+                  localStorage.removeItem('token')
+                  localStorage.removeItem('user')
+                  setUser(null)
+                  navigate('/')
+                }}
+              >
+                Logout
+              </button>
+            </>
+          ) : (
+            <>
+              <Link to="/login">Login</Link>
+              <Link to="/register">Register</Link>
+            </>
+          )}
+        </div>
       </nav>
 
       <main className="container">
         <section className="hero">
           <p className="eyebrow">YOUR CODING JOURNEY STARTS HERE</p>
           <h1>Level Up Your <span>Coding Skills.</span></h1>
-          <p>Practice coding problems, improve your logic and prepare for your next challenge.</p>
+          <p>
+            Practice coding problems, improve your logic and prepare for your next challenge.
+          </p>
         </section>
 
         <section className="problem-section">
@@ -124,6 +130,7 @@ function Home() {
                     <h3>{problem.title}</h3>
                     <p>{problem.topic}</p>
                   </div>
+
                   <span className={`difficulty ${problem.difficulty.toLowerCase()}`}>
                     {problem.difficulty}
                   </span>
@@ -141,11 +148,11 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-  <Route path="/" element={<Home />} />
-  <Route path="/problems/:id" element={<ProblemDetails />} />
-  <Route path="/login" element={<Login />} />
-  <Route path="/register" element={<Register />} />
-</Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/problems/:id" element={<ProblemDetails />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+      </Routes>
     </BrowserRouter>
   )
 }
