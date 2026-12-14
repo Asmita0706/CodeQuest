@@ -16,7 +16,9 @@ function Login() {
     setLoading(true)
 
     try {
-      const response = await fetch('/api/v1/auth/login', {
+      const API_URL = import.meta.env.VITE_API_URL || '';
+
+const response = await fetch(`${API_URL}/api/v1/auth/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password })

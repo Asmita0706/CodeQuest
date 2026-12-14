@@ -2,6 +2,8 @@
 import { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 
+const API_URL = import.meta.env.VITE_API_URL || ''
+
 function ProblemDetails() {
   const { id } = useParams()
   const navigate = useNavigate()
@@ -38,7 +40,8 @@ int main() {
   useEffect(() => {
     async function fetchProblem() {
       try {
-        const response = await fetch(`/api/v1/problems/${id}`)
+        const response = await fetch(`${API_URL}/api/v1/problems/${id}`)
+
         if (!response.ok) throw new Error('Problem not found')
 
         const result = await response.json()
@@ -58,7 +61,7 @@ int main() {
   }, [problem])
 
   async function executeCode(stdin) {
-    const response = await fetch('/api/v1/compiler/run', {
+    const response = await fetch(`${API_URL}/api/v1/compiler/run`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
