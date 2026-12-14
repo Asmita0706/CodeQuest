@@ -8,9 +8,9 @@ async function startServer() {
   try {
     await connectDB();
 
-    app.listen(PORT, () => {
-      console.log(`CodeQuest API running on port ${PORT}`);
-    });
+    app.listen(PORT, "0.0.0.0", () => {
+  console.log(`CodeQuest API running on port ${PORT}`);
+});
   } catch (error) {
     console.error("Could not start server:", error.message);
     process.exit(1);
