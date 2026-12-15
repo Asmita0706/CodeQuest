@@ -121,8 +121,10 @@ The objective of CodeQuest is to provide students with a convenient environment 
 ## Author
 
 **Asmita Sood**
+
 **Anant Sagar**
 
 
 GitHub: [Asmita0706](https://github.com/Asmita0706)
+
 GitHub: [Anant Sagar](https://github.com/anantnotfound)
